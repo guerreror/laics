@@ -251,7 +251,10 @@ def write_migration_matrices_from_demes(graph, leaf_order, spec_events,
     deme_order = [d.name for d in graph.demes]
     deme_index = {name: i for i, name in enumerate(deme_order)}
 
-    def adjust_diagonal(matrix, digits=5):
+
+    # BAT: some cases will have migration rates less than 10e-6
+    def adjust_diagonal(matrix, digits=10):
+
         adjusted = []
         for i, row in enumerate(matrix):
             out_row = [float(x) for x in row]
